@@ -1,0 +1,28 @@
+name: Git Guardrail
+description: Runs a pre-commit reminder whenever task or design files are saved, to reinforce git hygiene
+event: file-save
+fileFilter: "features/**/tasks.md,features/**/design.md,context/**"
+prompt: |
+  A project artifact was just saved. Run a git guardrail reminder.
+
+  Remind the author:
+
+  1. BRANCH: Are you working on a branch (not main)?
+     Branch name should follow: feat/STORY-NNN-name | requirements/FEAT-NNN-name | change/CHG-NNN-name | etc.
+
+  2. SCOPE: Does this file change belong to the work item on this branch?
+     - If you are working on STORY-012 but have also edited requirements.md, check: is that change authorized?
+
+  3. SENSITIVE FILES: Scan the file just saved for:
+     - Hardcoded secrets, API keys, tokens, passwords 🚨
+     - PII or customer data 🚨
+     - Production database content 🚨
+     If any found: ⚠️ STOP — do not commit until cleared.
+
+  4. COMMIT OWNER: Who is the artifact owner for this file? (see .kiro/steering/role-ownership.md)
+     That person should run the commit, not AI.
+
+  5. DIFF SUMMARY: Before committing, AI must report all files changed and provide a brief summary.
+     AI does NOT commit, push, merge, or approve.
+
+  Report findings. Do not modify any file.

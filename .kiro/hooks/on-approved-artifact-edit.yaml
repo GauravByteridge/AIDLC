@@ -1,0 +1,20 @@
+name: Approval Guard
+description: Warns when a file that appears to be APPROVED is edited without a change record
+event: file-save
+fileFilter: "features/**/requirements.md,features/**/stories.md,features/**/design.md,features/**/test-plan.md,features/**/brief.md,artifacts/**"
+prompt: |
+  A file that may contain approved content was just saved. Run an approval guard check.
+
+  1. Read the first line of the saved file — what is the STATUS header?
+  2. If STATUS is APPROVED:
+     ⚠️ WARNING: This file is marked APPROVED. Changes to approved artifacts must go through the change management workflow.
+     - Is there a CHG-ID authorising this update?
+     - If yes: confirm the update is within the scope of that CHG-ID
+     - If no: remind the author that this change needs a change record before proceeding
+
+  3. If STATUS is DRAFT or IN-REVIEW: no warning — changes are expected.
+
+  4. Check: does the file still contain the STATUS header on line 1?
+     If not: remind the author to add it.
+
+  Report your findings. Do not modify the file.

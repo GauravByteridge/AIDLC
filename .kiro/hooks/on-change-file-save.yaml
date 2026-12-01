@@ -1,0 +1,25 @@
+name: Change Impact Reminder
+description: Reminds the team to perform impact analysis whenever a change record is created or updated
+event: file-save
+fileFilter: "features/**/changes/*.md,artifacts/changes/**"
+prompt: |
+  A change record file was just saved. Run a change impact reminder check.
+
+  1. Read the file — what is the classification (CLARIFICATION / ADDITIVE / SCOPE CHANGE / DEFECT / TECHNICAL IMPROVEMENT / INCIDENT)?
+
+  2. If ADDITIVE or SCOPE CHANGE, check:
+     - Is there an Impact Analysis section in the file?
+     - Does it cover: requirements, stories, design, code, tests, documentation, schedule?
+     - If the Impact Analysis section is missing: ⚠️ Reminder: Cross-role impact analysis is required for ADDITIVE and SCOPE CHANGE requests. Use prompt team/01-impact-analysis.md
+
+  3. If DEFECT, check:
+     - Is the REQ-ID that defines the correct behaviour identified?
+     - Is there a description of actual vs expected behaviour?
+     - If missing: ⚠️ Defect record is incomplete. Use prompt qa/02-test-result-analysis.md or skills/defect-triage/
+
+  4. Check: Is there a PM Decision section?
+     - If not: ⚠️ Reminder: PM decision (APPROVE / REJECT / DEFER / SPLIT) is required before any artifact updates proceed.
+
+  5. Check: STATUS header present on line 1?
+
+  Report findings as a short bullet list. Do not modify the file.

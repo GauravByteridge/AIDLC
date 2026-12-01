@@ -1,0 +1,27 @@
+name: File Intake Reminder
+description: Reminds the team to run the intake protocol whenever a file lands in the inputs folder
+event: file-save
+fileFilter: "inputs/**"
+prompt: |
+  A new file was just added to the inputs folder. Run the universal intake protocol.
+
+  Steps:
+  1. Read/inspect the file if possible
+  2. Identify the file type and actual content
+  3. Classify: transcript / requirements / business-document / api-spec / design / code / test-artifact / change-decision / reference / other
+  4. Check for duplicates in inputs/ and artifacts/
+  5. Check for secrets, credentials, PII, or production data
+  6. Propose: description, normalized filename, destination folder, next workflow
+  7. Ask for confirmation before moving or renaming anything
+
+  Format your response as:
+  File received: [filename]
+  Content summary: [2–3 sentences from actual inspection]
+  Detected type: [classification]
+  Proposed description: [one sentence]
+  Proposed filename: [normalized name]
+  Proposed destination: [folder path]
+  Next workflow: [prompt ID or agent name]
+  Concerns: [duplicates / sensitive content / NONE]
+
+  Do not move or rename the file without user confirmation.

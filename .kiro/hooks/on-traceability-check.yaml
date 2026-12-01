@@ -1,0 +1,29 @@
+name: Traceability Check
+description: Checks traceability links whenever stories, test plans, or design files are saved
+event: file-save
+fileFilter: "features/**/stories.md,features/**/test-plan.md,features/**/design.md,features/**/tasks.md"
+prompt: |
+  A file that must maintain traceability was just saved. Run a traceability check.
+
+  1. Identify the file type (stories / test-plan / design / tasks)
+
+  2. For STORIES files, check:
+     - Does every STORY have at least one REQ-ID reference?
+     - Is there a traceability table at the bottom mapping STORY-ID → REQ-ID(s)?
+     - Any STORY with no REQ-ID reference is an ⚠️ ORPHAN — flag it
+
+  3. For TEST-PLAN files, check:
+     - Does every TC have both a STORY-ID and a REQ-ID reference?
+     - Is there a traceability table (TC-ID → STORY-ID → REQ-ID)?
+     - Any TC with missing links is an ⚠️ ORPHAN — flag it
+
+  4. For DESIGN files, check:
+     - Does the design reference the STORY-IDs it implements?
+     - Are there open questions without named owners?
+
+  5. For TASKS files, check:
+     - Does every TASK map to a STORY-ID?
+
+  Report each gap as: ⚠️ [ID] — [what link is missing]
+  If all links are present: "Traceability check passed."
+  Do not modify the file.
