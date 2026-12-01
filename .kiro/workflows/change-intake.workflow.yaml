@@ -1,0 +1,49 @@
+name: AIDLC Change Intake
+description: Classify, analyse, and route an incoming change request
+version: "1.0"
+
+inputs:
+  chg_id:
+    description: Change ID (e.g. CHG-003)
+  feat_id:
+    description: Affected feature ID (e.g. FEAT-007)
+  request_text:
+    description: Verbatim text of the incoming change request
+
+steps:
+  - id: ba-classify
+    name: BA — Classify and Analyse Change
+    agent: wf-design
+    prompt: |
+      ROLE: Business Analyst
+      GOAL: Classify the change request and analyse its impact on the approved baseline.
+      CHANGE: {{chg_id}} affecting {{feat_id}}
+
+      Read these files first:
+      - features/{{feat_id}}/requirements.md   ← approved baseline
+      - features/{{feat_id}}/stories.md        ← if exists
+      - context/project-context.md
+
+      Incoming request (verbatim):
+      "{{request_text}}"
+
+      Then follow the prompt at: prompts/ba/04-change-intake.md
+
+      Output: features/{{feat_id}}/changes/{{chg_id}}.md (STATUS: DRAFT)
+
+  - id: pm-impact
+    name: PM — Prioritisation and Impact Decision
+    agent: wf-design
+    dependsOn: [ba-classify]
+    prompt: |
+      ROLE: Product Manager
+      GOAL: Review the BA change classification and decide: approve / reject / defer / split.
+      CHANGE: {{chg_id}} affecting {{feat_id}}
+
+      Read these files first:
+      - features/{{feat_id}}/changes/{{chg_id}}.md   ← BA classification (STATUS: DRAFT)
+      - features/{{feat_id}}/stories.md
+
+      Then follow the prompt at: prompts/pm/02-change-impact.md
+
+      Output: Append a "## PM Decision" section to features/{{feat_id}}/changes/{{chg_id}}.md

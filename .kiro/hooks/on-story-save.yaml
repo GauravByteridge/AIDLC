@@ -1,0 +1,20 @@
+name: Story File Saved
+description: Runs a quality check whenever a stories file is saved
+event: file-save
+fileFilter: "features/**/stories.md"
+prompt: |
+  A stories file was just saved. Run a quick quality check and report any gaps as a short bullet list.
+
+  Check:
+  1. Does every story have a unique STORY-ID in the format STORY-NNN?
+  2. Does every story trace to at least one REQ-ID?
+  3. Does every story have a MoSCoW priority (MUST / SHOULD / COULD / WON'T)?
+  4. Does every story have at least 2 acceptance criteria in Given/When/Then format?
+  5. Are dependencies on other stories or external systems listed?
+  6. Are OUT-OF-SCOPE items explicitly named?
+  7. Is the STATUS header present on line 1?
+  8. Is there a traceability table at the bottom?
+
+  If all checks pass, say "Stories file looks good — ready for PM and tech-lead review."
+  If gaps exist, list each one as: ⚠ [STORY-ID or section] — [what is missing].
+  Do not modify the file; only report findings.

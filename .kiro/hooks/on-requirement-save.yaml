@@ -1,0 +1,19 @@
+name: Requirement File Saved
+description: Runs a quality check whenever a requirements file is saved
+event: file-save
+fileFilter: "features/**/requirements.md"
+prompt: |
+  A requirements file was just saved. Run a quick quality check and report any gaps as a short bullet list.
+
+  Check:
+  1. Does every requirement have a unique REQ-ID in the format REQ-NNN?
+  2. Does every requirement mention at least one negative or error path?
+  3. Does every requirement have a testability note?
+  4. Are all business rules assigned a BR-ID?
+  5. Are all open questions captured with a named owner?
+  6. Is the STATUS header present on line 1 (DRAFT / IN-REVIEW / APPROVED / SUPERSEDED)?
+  7. Is there a traceability table at the bottom?
+
+  If all checks pass, say "Requirements file looks good — ready for review."
+  If gaps exist, list each one as: ⚠ [REQ-ID or section] — [what is missing].
+  Do not modify the file; only report findings.

@@ -1,0 +1,97 @@
+name: AIDLC Feature Lifecycle
+description: Full BA → PM → Dev → QA lifecycle for a new feature
+version: "1.0"
+
+inputs:
+  feat_id:
+    description: Feature ID (e.g. FEAT-007)
+  feature_name:
+    description: Short feature name
+  brief_path:
+    description: Path to the approved discovery brief
+
+steps:
+  - id: ba-requirements
+    name: BA — Draft Requirements
+    agent: wf-design
+    prompt: |
+      ROLE: Business Analyst
+      GOAL: Draft functional and non-functional requirements from the approved Discovery Brief.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - context/project-context.md
+      - context/glossary.md
+      - {{brief_path}}   ← must be STATUS: APPROVED
+
+      Then follow the prompt at: prompts/ba/02-requirement-drafting.md
+
+      Output: features/{{feat_id}}/requirements.md (STATUS: DRAFT)
+
+  - id: pm-stories
+    name: PM — Scope & Story Breakdown
+    agent: wf-design
+    dependsOn: [ba-requirements]
+    prompt: |
+      ROLE: Product Manager
+      GOAL: Break approved requirements into prioritised user stories.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - features/{{feat_id}}/requirements.md   ← must be STATUS: APPROVED before this step runs
+      - context/project-context.md
+
+      Then follow the prompt at: prompts/pm/01-scope-story-breakdown.md
+
+      Output: features/{{feat_id}}/stories.md (STATUS: DRAFT)
+
+  - id: dev-design
+    name: Dev — Feasibility & Technical Design
+    agent: wf-design
+    dependsOn: [pm-stories]
+    prompt: |
+      ROLE: Developer / Tech Lead
+      GOAL: Assess feasibility and produce a technical design for approved stories.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - features/{{feat_id}}/stories.md        ← must be STATUS: APPROVED
+      - features/{{feat_id}}/requirements.md
+      - context/engineering-standards.md
+
+      Then follow the prompt at: prompts/dev/01-feasibility-design.md
+
+      Output: features/{{feat_id}}/design.md (STATUS: DRAFT)
+
+  - id: qa-test-plan
+    name: QA — Test Plan
+    agent: wf-design
+    dependsOn: [pm-stories]
+    prompt: |
+      ROLE: QA Engineer
+      GOAL: Draft a test plan covering all approved stories and requirements.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - features/{{feat_id}}/stories.md        ← must be STATUS: APPROVED
+      - features/{{feat_id}}/requirements.md
+
+      Then follow the prompt at: prompts/qa/01-test-design.md
+
+      Output: features/{{feat_id}}/test-plan.md (STATUS: DRAFT)
+
+  - id: dev-tasks
+    name: Dev — Task Planning
+    agent: wf-planner
+    dependsOn: [dev-design]
+    prompt: |
+      ROLE: Developer
+      GOAL: Break the approved design into ordered implementation tasks.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - features/{{feat_id}}/design.md         ← must be STATUS: APPROVED
+      - features/{{feat_id}}/stories.md
+      - context/engineering-standards.md
+
+      Produce: features/{{feat_id}}/tasks.md with TASK-IDs, descriptions, story mappings, and order.

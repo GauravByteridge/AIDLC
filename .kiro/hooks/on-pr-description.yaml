@@ -1,0 +1,17 @@
+name: PR Description Check
+description: Checks that a PR description meets AIDLC standards before submission
+event: file-save
+fileFilter: ".github/PULL_REQUEST_TEMPLATE.md"
+prompt: |
+  A PR description file was just saved. Check it meets AIDLC handoff standards.
+
+  Check:
+  1. Are STORY-IDs or REQ-IDs or CHG-IDs referenced?
+  2. Is there a "What changed" section?
+  3. Is there a "How to test / evidence" section?
+  4. Is there a "Known gaps or risks" section?
+  5. Are required reviewers named or labelled by role?
+  6. Is there anything that looks like a secret, password, or credential?
+
+  Report findings as a short bullet list. Flag secrets as 🚨.
+  If all checks pass, say "PR description meets AIDLC standards."

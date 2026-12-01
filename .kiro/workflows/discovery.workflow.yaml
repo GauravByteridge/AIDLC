@@ -1,0 +1,45 @@
+name: AIDLC Discovery
+description: Turn a raw idea or brief into an approved Discovery Brief ready for requirements
+version: "1.0"
+
+inputs:
+  feat_id:
+    description: Feature ID to assign (e.g. FEAT-007)
+  feature_name:
+    description: Short feature name
+  raw_input_path:
+    description: Path to the raw notes, transcript, or brief file
+
+steps:
+  - id: ba-discovery
+    name: BA — Discovery Intake
+    agent: wf-design
+    prompt: |
+      ROLE: Business Analyst
+      GOAL: Produce a structured Discovery Brief from raw input.
+      FEATURE: {{feat_id}} — {{feature_name}}
+
+      Read these files first:
+      - context/project-context.md
+      - context/glossary.md
+      - {{raw_input_path}}   ← raw notes / meeting transcript / email
+
+      Then follow the prompt at: prompts/ba/01-discovery-intake.md
+
+      Output: features/{{feat_id}}/brief.md (STATUS: DRAFT)
+
+  - id: review-brief
+    name: Review — Business Owner Approval Gate
+    agent: wf-design-reviewer
+    dependsOn: [ba-discovery]
+    prompt: |
+      Review the Discovery Brief at features/{{feat_id}}/brief.md
+
+      Check:
+      1. Are FACTS, ASSUMPTIONS, and PROPOSALS clearly separated and labelled?
+      2. Is the problem statement free of solutions?
+      3. Are all actors and their goals identified?
+      4. Are open questions captured with named owners?
+      5. Is there anything that looks like invented policy or pricing?
+
+      Report blocking issues. If none, approve for requirements drafting.

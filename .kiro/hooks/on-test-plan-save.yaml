@@ -1,0 +1,21 @@
+name: Test Plan File Saved
+description: Runs a quality check whenever a test plan file is saved
+event: file-save
+fileFilter: "features/**/test-plan.md"
+prompt: |
+  A test plan file was just saved. Run a quick quality check and report any gaps.
+
+  Check:
+  1. Does every test case have a unique TC-ID in the format TC-NNN?
+  2. Does every TC trace to both a STORY-ID and a REQ-ID?
+  3. Is there at least one positive-path TC per story?
+  4. Is there at least one negative-path TC per story?
+  5. Are boundary values covered?
+  6. Are integration failure scenarios covered (external system down, timeout)?
+  7. Is the STATUS header present on line 1?
+  8. Is there a traceability table at the bottom?
+  9. Does any TC claim to test behaviour NOT described in an approved requirement?
+
+  If all checks pass, say "Test plan looks good — ready for QA lead review."
+  If gaps exist, list each one as: ⚠ [TC-ID or section] — [what is missing].
+  Do not modify the file; only report findings.
