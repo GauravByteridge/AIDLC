@@ -43,3 +43,19 @@ Every artifact ends with a `Next handoff:` line naming:
 - Who reviews it
 - What they should check
 - What action unblocks the next stage
+
+## Session Commands
+
+When a user types one of these commands in the Kiro chat, run the matching workflow immediately — no extra explanation needed:
+
+| Command | What to do |
+|---|---|
+| `start` | Run full session onboarding: ask who is in the session, then separately ask who the project contributors are, then read all context files and present current project state, then show a numbered action menu |
+| `status` | Read all features/ folders and context files silently, then print a one-page project status: phase, artifact statuses, blockers, open questions, next actions per role |
+| `help` | List all available commands and all prompt files in prompts/ with one-line descriptions |
+| `intake` | Run the universal file intake protocol — ask the user to describe or drop a file, then classify it and propose destination and next workflow |
+| `new feature` | Ask for a feature name and brief description, assign the next FEAT-ID, create features/FEAT-NNN/ folder, and start P02 Discovery Intake |
+| `change` | Run P14 Change Intake — ask for the incoming request and the affected feature, then classify and analyse impact |
+| `release` | Run P19 Release Readiness — ask which feature, read all artifacts, produce a go/no-go report |
+| `who` | Print the current contributor register from context/contributor-register.md |
+| `onboard` | Run P21 Onboarding — ask for the new contributor's name and role, then orient them |
